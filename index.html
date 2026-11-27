@@ -84,14 +84,14 @@
     .mega-cols{grid-template-columns:1fr}
   }
 
-  /* Hero — fits exactly one viewport */
-  .hero{background:linear-gradient(120deg,var(--wash-2) 0%,var(--wash-2) 55%,#c3dce1 100%);min-height:calc(100svh - 246px);display:flex;align-items:center;padding:34px 0}
+  /* Hero — compact, sized to its content */
+  .hero{background:linear-gradient(120deg,var(--wash-2) 0%,var(--wash-2) 55%,#c3dce1 100%);padding:26px 0 30px}
   @media (prefers-color-scheme: dark){ .hero{background:linear-gradient(120deg,var(--wash-2) 0%,var(--wash-2) 55%,#17485c 100%)} }
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;width:100%}
-  .eyebrow{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 12px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;width:100%}
+  .eyebrow{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 10px}
   @media (prefers-color-scheme: dark){ .eyebrow{color:#7fc3dd} }
-  .hero h1{font-size:clamp(2.1rem,5.2vw,3.6rem);max-width:12ch}
-  .hero p.lead{font-size:1.08rem;color:var(--ink-soft);max-width:52ch;margin:0 0 22px}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);max-width:12ch;margin:0 0 14px}
+  .hero p.lead{font-size:1.05rem;color:var(--ink-soft);max-width:52ch;margin:0 0 18px}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:system-ui}
   .btn-primary{background:var(--accent);color:#fff}
@@ -100,7 +100,7 @@
   @media (prefers-color-scheme: dark){ .btn-ghost{color:#7fc3dd;border-color:#7fc3dd} }
   .hero-img{border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
   .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
-  .hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:.9rem;color:var(--ink-soft)}
+  .hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.9rem;color:var(--ink-soft)}
   .hero-points span::before{content:"✓ ";color:var(--green);font-weight:700}
 
   /* DFAT reference cards — links out to official sites */
@@ -214,6 +214,47 @@
   .btn-danger{background:var(--red);color:#fff}
   .lock-note{background:var(--amber-bg);border-left:4px solid var(--amber-line);padding:14px 16px;border-radius:6px;font-size:.93rem}
 
+  /* CV History */
+  .cvh-wrapper{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 10px 25px rgba(7,57,77,.14)}
+  .cvh-topbar{background:#14532d;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .cvh-topbar h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.12rem;font-weight:700;margin:0;color:#fff}
+  .cvh-badge{background:#eab308;color:#1e293b;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
+  .cvh-stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:20px 24px 0}
+  .cvh-stat{background:var(--wash);border:1px solid var(--line);padding:14px 18px;border-radius:6px}
+  .cvh-stat .num{font-size:1.45rem;font-weight:700;color:#14532d;line-height:1.1}
+  @media (prefers-color-scheme: dark){ .cvh-stat .num{color:#86efac} }
+  .cvh-stat .lbl{font-size:.68rem;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+  .cvh-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:24px}
+  @media (max-width:850px){ .cvh-grid{grid-template-columns:1fr} .cvh-stats{grid-template-columns:1fr 1fr} }
+  @media (max-width:480px){ .cvh-stats{grid-template-columns:1fr} }
+  .cvh-sec-title{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1rem;font-weight:700;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .cvh-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cvh-form-grid .full{grid-column:span 2}
+  @media (max-width:480px){ .cvh-form-grid{grid-template-columns:1fr} .cvh-form-grid .full{grid-column:span 1} }
+  .cvh-field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--ink)}
+  .cvh-field input,.cvh-field select{width:100%;padding:10px 12px;border:1px solid #8099a2;border-radius:5px;font:inherit;font-size:.9rem;background:#fff;color:#163543}
+  .cvh-save{background:#14532d;color:#fff;border:0;padding:12px 20px;border-radius:5px;font:600 .92rem system-ui;cursor:pointer;margin-top:14px;width:100%}
+  .cvh-save:hover{background:#0f3f22}
+  .cvh-cancel{background:none;border:1px solid var(--line);color:var(--ink);padding:9px 20px;border-radius:5px;font:600 .88rem system-ui;cursor:pointer;margin-top:8px;width:100%}
+  .cvh-filter{width:100%;padding:10px 12px;border:1px solid #8099a2;border-radius:5px;font:inherit;font-size:.85rem;background:#fff;color:#163543;margin-bottom:14px}
+  .cvh-list{display:flex;flex-direction:column;gap:12px;max-height:480px;overflow-y:auto;padding-right:2px}
+  .cvh-card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--wash);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .cvh-info{min-width:0}
+  .cvh-info h4{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92rem;margin:0 0 4px}
+  .cvh-info p{font-size:.78rem;color:var(--ink-soft);line-height:1.5;margin:0;overflow-wrap:anywhere}
+  .cvh-badge-status{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:4px;font-size:.7rem;font-weight:700}
+  .st-pending{background:#fef3c7;color:#92400e}
+  .st-review{background:#dbeafe;color:#1e40af}
+  .st-rejected{background:#fee2e2;color:#991b1b}
+  .st-refunded{background:#f3e8ff;color:#6b21a8}
+  .st-accepted{background:#bbf7d0;color:#166534}
+  .st-successful{background:#86efac;color:#14532d}
+  .cvh-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+  .cvh-btn{border:0;padding:6px 14px;border-radius:4px;font:600 .72rem system-ui;cursor:pointer;min-height:2rem}
+  .cvh-btn-edit{background:#e0f2fe;color:#0369a1}
+  .cvh-btn-del{background:#fee2e2;color:#b91c1c}
+  .cvh-empty{border:1px dashed var(--line);border-radius:6px;padding:18px 14px;font-size:.88rem;color:var(--ink-soft);text-align:center}
+
   /* Contact / footer */
   .contact-band{background:var(--teal-900);color:#fff;padding:48px 0}
   .contact-band a{color:#ffd9a8}
@@ -229,7 +270,7 @@
     .hero-grid,.forms-grid,.contact-grid{grid-template-columns:1fr}
     .cards,.news-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
-    .hero{min-height:0}
+    .hero{padding:20px 0 24px}
     .edit-list{columns:1}
   }
   @media (max-width:520px){
@@ -653,6 +694,95 @@
     </div>
   </section>
 
+  <!-- CV HISTORY -->
+  <section class="block" id="cv-history">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Staff only</p>
+        <h2>CV History</h2>
+        <p>Client CV records in one place — search by name, passport number, NID, company or status, and add, edit or remove records as applications move forward.</p>
+      </div>
+
+      <div class="cvh-wrapper">
+        <div class="cvh-topbar">
+          <h3>Control Panel</h3>
+          <span class="cvh-badge">Client Records</span>
+        </div>
+
+        <div class="cvh-stats">
+          <div class="cvh-stat">
+            <div class="num" id="cvhTotal">2</div>
+            <div class="lbl">Total Clients</div>
+          </div>
+          <div class="cvh-stat">
+            <div class="num" id="cvhActive">2</div>
+            <div class="lbl">Active CV Records</div>
+          </div>
+        </div>
+
+        <div class="cvh-grid">
+          <div>
+            <h3 class="cvh-sec-title" id="cvhFormTitle">Add client record</h3>
+            <form id="cvhForm" novalidate>
+              <div class="cvh-form-grid">
+                <div class="cvh-field full">
+                  <label for="cvhName">Name</label>
+                  <input type="text" id="cvhName" placeholder="Enter full name" required />
+                </div>
+                <div class="cvh-field">
+                  <label for="cvhPassport">Passport Number</label>
+                  <input type="text" id="cvhPassport" placeholder="e.g. A04521873" required />
+                </div>
+                <div class="cvh-field">
+                  <label for="cvhNid">NID No</label>
+                  <input type="text" id="cvhNid" placeholder="Enter NID number" required />
+                </div>
+                <div class="cvh-field">
+                  <label for="cvhCompany">Company Name</label>
+                  <input type="text" id="cvhCompany" placeholder="Enter company name" required />
+                </div>
+                <div class="cvh-field">
+                  <label for="cvhCategory">Job Category</label>
+                  <input type="text" id="cvhCategory" placeholder="e.g. Electrician / Welder" required />
+                </div>
+                <div class="cvh-field">
+                  <label for="cvhSalary">Salary</label>
+                  <input type="text" id="cvhSalary" placeholder="e.g. AUD 4,800" required />
+                </div>
+                <div class="cvh-field">
+                  <label for="cvhLastTime">Application Last Time</label>
+                  <input type="date" id="cvhLastTime" required />
+                </div>
+                <div class="cvh-field full">
+                  <label for="cvhStatus">CV Status</label>
+                  <select id="cvhStatus" required>
+                    <option value="CV Pending">CV Pending</option>
+                    <option value="Review">Review</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Refunded">Refunded</option>
+                    <option value="Accepted">Accepted</option>
+                    <option value="Successful">Successful</option>
+                  </select>
+                </div>
+              </div>
+              <p class="msg err hidden" id="cvhMsg" style="margin-top:12px"></p>
+              <button type="submit" class="cvh-save" id="cvhSaveBtn">Save Client Record</button>
+              <button type="button" class="cvh-cancel hidden" id="cvhCancelBtn">Cancel editing</button>
+            </form>
+          </div>
+
+          <div>
+            <h3 class="cvh-sec-title">All client records</h3>
+            <label class="sr-only" for="cvhFilter">Filter client records</label>
+            <input type="search" class="cvh-filter" id="cvhFilter" placeholder="Filter by name, passport number, NID, company, or status…" />
+            <div class="cvh-list" id="cvhList"></div>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:14px">Like the admin panel above, these records are kept in this browser session only on this demo page.</p>
+    </div>
+  </section>
+
   <!-- EDIT NOTES -->
   <section class="block" id="editing">
     <div class="wrap">
@@ -783,7 +913,7 @@
   }
 
   /* ===== Site search ===== */
-  var sections=[["Official reference links","#dfat-refs"],["Career pathways","#pathways"],["Submit CV For All Job","#apply"],["Your information checking","#track"],["Australia Application Form","#apply"],["Application form","#apply"],["Track your application","#track"],["News & resources","#news"],["About us","#about"],["Contact","#contact"],["Admin panel","#admin"]];
+  var sections=[["Official reference links","#dfat-refs"],["Career pathways","#pathways"],["Submit CV For All Job","#apply"],["Your information checking","#track"],["Australia Application Form","#apply"],["Application form","#apply"],["Track your application","#track"],["News & resources","#news"],["About us","#about"],["Contact","#contact"],["Admin panel","#admin"],["CV History","#cv-history"]];
   document.getElementById("siteSearch").addEventListener("submit",function(e){
     e.preventDefault();
     var q=document.getElementById("searchInput").value.trim().toLowerCase(), note=document.getElementById("searchNote");
@@ -888,6 +1018,135 @@
   adminSearch.addEventListener("input",renderAdmin);
   adminFilter.addEventListener("change",renderAdmin);
   renderAdmin();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* ===== CV History — client records (this browser session only) ===== */
+  var records = [
+    { name:"Ariful Islam", passport:"A04521873", nid:"1234567890",
+      company:"BuildCorp Australia", category:"Construction Supervisor",
+      salary:"AUD 4,800", lastTime:"2026-11-15", status:"CV Pending" },
+    { name:"Sharmin Akter", passport:"B09871245", nid:"2345678901",
+      company:"Metro Health Services", category:"Healthcare Assistant",
+      salary:"AUD 4,200", lastTime:"2026-10-28", status:"Successful" }
+  ];
+  var editing = -1;
+
+  var form = document.getElementById("cvhForm"),
+      listEl = document.getElementById("cvhList"),
+      filterEl = document.getElementById("cvhFilter"),
+      totalEl = document.getElementById("cvhTotal"),
+      activeEl = document.getElementById("cvhActive"),
+      titleEl = document.getElementById("cvhFormTitle"),
+      saveBtn = document.getElementById("cvhSaveBtn"),
+      cancelBtn = document.getElementById("cvhCancelBtn"),
+      msgEl = document.getElementById("cvhMsg");
+  var F = {
+    name: document.getElementById("cvhName"),
+    passport: document.getElementById("cvhPassport"),
+    nid: document.getElementById("cvhNid"),
+    company: document.getElementById("cvhCompany"),
+    category: document.getElementById("cvhCategory"),
+    salary: document.getElementById("cvhSalary"),
+    lastTime: document.getElementById("cvhLastTime"),
+    status: document.getElementById("cvhStatus")
+  };
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function badgeClass(status){
+    switch(status){
+      case "Review": return "st-review";
+      case "Rejected": return "st-rejected";
+      case "Refunded": return "st-refunded";
+      case "Accepted": return "st-accepted";
+      case "Successful": return "st-successful";
+      default: return "st-pending";
+    }
+  }
+  function resetForm(){
+    editing = -1;
+    form.reset();
+    msgEl.classList.add("hidden");
+    titleEl.textContent = "Add client record";
+    saveBtn.textContent = "Save Client Record";
+    cancelBtn.classList.add("hidden");
+  }
+  function render(){
+    var q = filterEl.value.trim().toLowerCase();
+    totalEl.textContent = records.length;
+    activeEl.textContent = records.length;
+    var shown = 0, html = "";
+    records.forEach(function(rec, i){
+      if(q && (rec.name+" "+rec.passport+" "+rec.nid+" "+rec.company+" "+rec.category+" "+rec.status).toLowerCase().indexOf(q) === -1) return;
+      shown++;
+      var status = rec.status || "CV Pending";
+      html += '<div class="cvh-card"><div class="cvh-info"><h4>'+esc(rec.name)+"</h4>"+
+        "<p>Passport: "+esc(rec.passport)+" &bull; NID: "+esc(rec.nid)+"</p>"+
+        "<p>Company: "+esc(rec.company)+" &bull; Category: "+esc(rec.category)+"</p>"+
+        "<p>Salary: "+esc(rec.salary)+" &bull; Last Time: "+esc(rec.lastTime)+"</p>"+
+        '<span class="cvh-badge-status '+badgeClass(status)+'">'+esc(status)+"</span></div>"+
+        '<div class="cvh-actions"><button type="button" class="cvh-btn cvh-btn-edit" data-cvh-edit="'+i+'">Edit</button>'+
+        '<button type="button" class="cvh-btn cvh-btn-del" data-cvh-del="'+i+'">Delete</button></div></div>';
+    });
+    listEl.innerHTML = shown ? html : '<div class="cvh-empty">No client records match your search. Try a different name, passport number, NID, company or status — or clear the filter.</div>';
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var rec = {
+      name: F.name.value.trim(),
+      passport: F.passport.value.trim(),
+      nid: F.nid.value.trim(),
+      company: F.company.value.trim(),
+      category: F.category.value.trim(),
+      salary: F.salary.value.trim(),
+      lastTime: F.lastTime.value,
+      status: F.status.value
+    };
+    if(!rec.name || !rec.passport || !rec.nid || !rec.company || !rec.category || !rec.salary || !rec.lastTime){
+      msgEl.textContent = "Please fill in every field before saving the record.";
+      msgEl.classList.remove("hidden");
+      return;
+    }
+    if(editing >= 0){ records[editing] = rec; } else { records.push(rec); }
+    resetForm();
+    render();
+  });
+
+  cancelBtn.addEventListener("click", function(){ resetForm(); render(); });
+
+  listEl.addEventListener("click", function(e){
+    var editBtn = e.target.closest("[data-cvh-edit]");
+    var delBtn = e.target.closest("[data-cvh-del]");
+    if(editBtn){
+      var i = parseInt(editBtn.getAttribute("data-cvh-edit"), 10);
+      var rec = records[i]; if(!rec) return;
+      editing = i;
+      F.name.value = rec.name; F.passport.value = rec.passport; F.nid.value = rec.nid;
+      F.company.value = rec.company; F.category.value = rec.category; F.salary.value = rec.salary;
+      F.lastTime.value = rec.lastTime; F.status.value = rec.status || "CV Pending";
+      msgEl.classList.add("hidden");
+      titleEl.textContent = "Edit client record";
+      saveBtn.textContent = "Update Client Record";
+      cancelBtn.classList.remove("hidden");
+      form.scrollIntoView({behavior:"smooth", block:"center"});
+      F.name.focus();
+      return;
+    }
+    if(delBtn){
+      var j = parseInt(delBtn.getAttribute("data-cvh-del"), 10);
+      records.splice(j, 1);
+      if(editing === j) resetForm();
+      else if(editing > j) editing--;
+      render();
+    }
+  });
+
+  filterEl.addEventListener("input", render);
+  render();
 })();
 </script>
 </body>
